@@ -39,6 +39,21 @@ normally while the large pointer and arrows are visible.
 
 To stop the app, click the menu bar icon and choose **Quit Mouse Locate**.
 
+### Update
+
+Click the menu bar icon and choose **Check for Updates…**. If there's a newer
+version, the app explains how to install it and can open the download page. It
+contacts GitHub only when you choose this; it never checks by itself. Version
+1.0 doesn't have this menu item, so check the
+[releases page](https://github.com/jmaslak/mouse-locate/releases) instead.
+
+To install an update:
+
+1. Download the new `MouseLocate-<version>.zip` and double-click it to unpack it.
+2. Quit Mouse Locate from its menu bar icon.
+3. Drag the new `MouseLocate` to your Applications folder and choose **Replace**.
+4. Open `MouseLocate` from your Applications folder.
+
 ## Bug Reports and Pull Requests
 
 Issues can be reported using [the bug
@@ -131,7 +146,8 @@ certificate.
    ```
 
 7. Commit the version change, tag that commit, and push both. The tag is the
-   version with a `v` in front:
+   version with a `v` in front. **Check for Updates…** reads the version from
+   the tag, so a tag in any other form breaks it:
 
    ```
    git add Info.plist README.md
@@ -141,8 +157,10 @@ certificate.
    ```
 
 8. On GitHub, [draft a new release](https://github.com/jmaslak/mouse-locate/releases/new),
-   choose the existing `v1.1` tag, attach `build/MouseLocate-1.1.zip`, and
-   publish it.
+   choose the existing `v1.1` tag, and attach `build/MouseLocate-1.1.zip`.
+   Copy the steps for installing an update from [Update](#update) into the
+   release notes, because **Check for Updates…** sends people to this page. Then
+   publish it as the latest release, not a pre-release.
 
 9. Click the download link in the README on GitHub to check that it works.
 

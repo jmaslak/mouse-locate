@@ -285,6 +285,84 @@ final class AboutWindow: NSObject {
     }
 }
 
+// MARK: - Update check
+
+/// Compares this copy's version with the latest GitHub release. Runs only when the user asks.
+final class UpdateChecker: NSObject {
+    private static let latestAPI = URL(string: "https://api.github.com/repos/jmaslak/mouse-locate/releases/latest")!
+    private static let downloadPage = URL(string: AboutWindow.sourceURL + "/releases/latest")!
+
+    private struct Release: Decodable { let tag_name: String }
+
+    let item = NSMenuItem(title: "Check for Updates…", action: #selector(check), keyEquivalent: "")
+
+    override init() {
+        super.init()
+        item.target = self
+    }
+
+    @objc func check() {
+        item.action = nil // disables the item until this check finishes
+        let request = URLRequest(url: Self.latestAPI, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            DispatchQueue.main.async {
+                self.item.action = #selector(self.check)
+                self.report(data, response as? HTTPURLResponse, error)
+            }
+        }.resume()
+    }
+
+    private func report(_ data: Data?, _ response: HTTPURLResponse?, _ error: Error?) {
+        if let error { return showFailure(error.localizedDescription) }
+        guard response?.statusCode == 200 else {
+            return showFailure("GitHub returned status \(response?.statusCode ?? 0).")
+        }
+        // Release tags are the version with a "v" in front, such as v1.1.
+        guard let data, let tag = try? JSONDecoder().decode(Release.self, from: data).tag_name,
+              tag.range(of: #"^v\d+(\.\d+)*$"#, options: .regularExpression) != nil else {
+            return showFailure("GitHub's reply didn't include a version number.")
+        }
+        let latest = String(tag.dropFirst())
+        let current = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
+
+        if current.compare(latest, options: .numeric) == .orderedAscending {
+            offerDownload("Mouse Locate \(latest) is available", """
+                You have version \(current). To install the update:
+
+                1. Click Open Download Page and download MouseLocate-\(latest).zip.
+                2. Double-click the zip file to unpack it.
+                3. Quit Mouse Locate from its menu bar icon.
+                4. Drag the new MouseLocate to your Applications folder and choose Replace.
+                5. Open MouseLocate from your Applications folder.
+                """)
+        } else {
+            let alert = NSAlert()
+            alert.messageText = "Mouse Locate is up to date"
+            alert.informativeText = "You have version \(current). The latest release is \(latest)."
+            run(alert)
+        }
+    }
+
+    private func showFailure(_ reason: String) {
+        offerDownload("Couldn't check for updates", "\(reason)\n\nYou can look for a new version on the download page.")
+    }
+
+    private func offerDownload(_ title: String, _ text: String) {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = text
+        alert.addButton(withTitle: "Open Download Page")
+        alert.addButton(withTitle: "Not Now")
+        if run(alert) == .alertFirstButtonReturn { NSWorkspace.shared.open(Self.downloadPage) }
+    }
+
+    @discardableResult
+    private func run(_ alert: NSAlert) -> NSApplication.ModalResponse {
+        NSApp.activate(ignoringOtherApps: true)
+        return alert.runModal()
+    }
+}
+
 // MARK: - App
 
 let app = NSApplication.shared
@@ -302,6 +380,8 @@ if let img = NSImage(systemSymbolName: "cursorarrow.rays", accessibilityDescript
 let menu = NSMenu()
 let about = AboutWindow()
 menu.addItem(withTitle: "About Mouse Locate", action: #selector(AboutWindow.show), keyEquivalent: "").target = about
+let updates = UpdateChecker()
+menu.addItem(updates.item)
 menu.addItem(.separator())
 let loginItem = LoginItem()
 menu.delegate = loginItem
