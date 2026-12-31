@@ -329,11 +329,10 @@ final class UpdateChecker: NSObject {
             offerDownload("Mouse Locate \(latest) is available", """
                 You have version \(current). To install the update:
 
-                1. Click Open Download Page and download MouseLocate-\(latest).zip.
-                2. Double-click the zip file to unpack it.
-                3. Quit Mouse Locate from its menu bar icon.
-                4. Drag the new MouseLocate to your Applications folder and choose Replace.
-                5. Open MouseLocate from your Applications folder.
+                1. Click Open Download Page and download MouseLocate-\(latest).dmg.
+                2. Quit Mouse Locate from its menu bar icon.
+                3. Open the downloaded file, drag MouseLocate onto Applications, and choose Replace.
+                4. Open MouseLocate from your Applications folder.
                 """)
         } else {
             let alert = NSAlert()

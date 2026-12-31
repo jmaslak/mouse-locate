@@ -22,12 +22,13 @@ most people can ignore that.
 
 ### Install
 
-1. Download `MouseLocate-<version>.zip` from the
+1. Download `MouseLocate-<version>.dmg` from the
    [releases page](https://github.com/jmaslak/mouse-locate/releases).
-2. Double-click the zip file to unpack it, then drag `MouseLocate` to your
-   Applications folder.
-3. Open `MouseLocate`. It has no Dock icon or main window, only an icon in the
-   menu bar: a pointer with rays around its tip.
+2. Open the downloaded file, then drag `MouseLocate` onto the `Applications`
+   folder next to it.
+3. Open `MouseLocate` from your Applications folder, not from the downloaded
+   file. It has no Dock icon or main window, only an icon in the menu bar: a
+   pointer with rays around its tip.
 4. To have it start whenever you log in, click the menu bar icon and choose
    **Start at Login**. A checkmark means it's on.
 
@@ -49,9 +50,10 @@ contacts GitHub only when you choose this; it never checks by itself. Version
 
 To install an update:
 
-1. Download the new `MouseLocate-<version>.zip` and double-click it to unpack it.
+1. Download the new `MouseLocate-<version>.dmg`.
 2. Quit Mouse Locate from its menu bar icon.
-3. Drag the new `MouseLocate` to your Applications folder and choose **Replace**.
+3. Open the downloaded file, drag `MouseLocate` onto the `Applications` folder
+   next to it, and choose **Replace**.
 4. Open `MouseLocate` from your Applications folder.
 
 ## Bug Reports and Pull Requests
@@ -97,6 +99,7 @@ The app is built for the architecture of the Mac you build it on.
 | Command | What it does |
 | --- | --- |
 | `make SIGN_ID=-` | Build `build/MouseLocate.app` without installing it |
+| `make dmg SIGN_ID=-` | Build `build/MouseLocate-<version>.dmg`, without notarizing it |
 | `make uninstall` | Quit the app and remove it from `/Applications` |
 | `make clean` | Delete the `build` directory |
 
@@ -126,7 +129,7 @@ certificate.
 3. In `Info.plist`, change the string under each of these keys:
 
    - `CFBundleShortVersionString`: the version people see, such as `1.1`. The
-     About window and the name of the zip file both use it.
+     About window and the name of the disk image both use it.
    - `CFBundleVersion`: the build number. Add 1 to it for every release.
 
 5. Build, sign, and notarize. Add `SIGN_ID="..."` if you aren't the maintainer:
@@ -135,7 +138,7 @@ certificate.
    make notarize
    ```
 
-   This writes `build/MouseLocate-1.1.zip`.
+   This writes `build/MouseLocate-1.1.dmg`.
 
 6. Check the version by opening the new build and choosing **About Mouse
    Locate** from its menu. Quit any copy that's already running first:
@@ -157,7 +160,7 @@ certificate.
    ```
 
 8. On GitHub, [draft a new release](https://github.com/jmaslak/mouse-locate/releases/new),
-   choose the existing `v1.1` tag, and attach `build/MouseLocate-1.1.zip`.
+   choose the existing `v1.1` tag, and attach `build/MouseLocate-1.1.dmg`.
    Copy the steps for installing an update from [Update](#update) into the
    release notes, because **Check for Updates…** sends people to this page. Then
    publish it as the latest release, not a pre-release.
