@@ -22,8 +22,8 @@ most people can ignore that.
 
 ### Install
 
-1. Download the `MouseLocate-<version>.zip` file from the [build](build/)
-   directory.
+1. Download `MouseLocate-1.0.zip` from the
+   [v1.0 release](https://github.com/jmaslak/mouse-locate/releases/tag/v1.0).
 2. Double-click the zip file to unpack it, then drag `MouseLocate` to your
    Applications folder.
 3. Open `MouseLocate`. It has no Dock icon or main window, only an icon in the
@@ -106,15 +106,49 @@ certificate.
    xcrun notarytool store-credentials mouse-locate --team-id TEAMID
    ```
 
-2. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Info.plist`.
+2. Choose the new version number. These steps use `1.1` as the example.
 
-3. Build, sign, and notarize. Add `SIGN_ID="..."` if you aren't the maintainer:
+3. In `Info.plist`, change the string under each of these keys:
+
+   - `CFBundleShortVersionString`: the version people see, such as `1.1`. The
+     About window and the name of the zip file both use it.
+   - `CFBundleVersion`: the build number. Add 1 to it for every release.
+
+4. In `README.md`, update step 1 under [Install](#install). The version appears
+   there three times: in the zip file name, in the link text, and at the end of
+   the link's address.
+
+5. Build, sign, and notarize. Add `SIGN_ID="..."` if you aren't the maintainer:
 
    ```
    make notarize
    ```
 
-The file to share is `build/MouseLocate-<version>.zip`.
+   This writes `build/MouseLocate-1.1.zip`.
+
+6. Check the version by opening the new build and choosing **About Mouse
+   Locate** from its menu. Quit any copy that's already running first:
+
+   ```
+   pkill -x MouseLocate
+   open build/MouseLocate.app
+   ```
+
+7. Commit the version change, tag that commit, and push both. The tag is the
+   version with a `v` in front:
+
+   ```
+   git add Info.plist README.md
+   git commit -m "Version 1.1"
+   git tag -a v1.1 -m "Version 1.1"
+   git push origin main v1.1
+   ```
+
+8. On GitHub, [draft a new release](https://github.com/jmaslak/mouse-locate/releases/new),
+   choose the existing `v1.1` tag, attach `build/MouseLocate-1.1.zip`, and
+   publish it.
+
+9. Click the download link in the README on GitHub to check that it works.
 
 ## AI Usage
 

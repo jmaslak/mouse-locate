@@ -1,3 +1,2 @@
-/build/MouseLocate.app
-/build/AppIcon.icns
-/build/AppIcon.iconset/
+/build/
+.DS_Store
