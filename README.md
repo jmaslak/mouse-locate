@@ -22,8 +22,8 @@ most people can ignore that.
 
 ### Install
 
-1. Download `MouseLocate-1.0.zip` from the
-   [v1.0 release](https://github.com/jmaslak/mouse-locate/releases/tag/v1.0).
+1. Download `MouseLocate-<version>.zip` from the
+   [releases page](https://github.com/jmaslak/mouse-locate/releases).
 2. Double-click the zip file to unpack it, then drag `MouseLocate` to your
    Applications folder.
 3. Open `MouseLocate`. It has no Dock icon or main window, only an icon in the
@@ -113,10 +113,6 @@ certificate.
    - `CFBundleShortVersionString`: the version people see, such as `1.1`. The
      About window and the name of the zip file both use it.
    - `CFBundleVersion`: the build number. Add 1 to it for every release.
-
-4. In `README.md`, update step 1 under [Install](#install). The version appears
-   there three times: in the zip file name, in the link text, and at the end of
-   the link's address.
 
 5. Build, sign, and notarize. Add `SIGN_ID="..."` if you aren't the maintainer:
 
